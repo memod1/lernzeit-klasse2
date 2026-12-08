@@ -41,15 +41,22 @@ Dann im Browser öffnen: `http://<IP-des-Rechners>:8899`
 
 ## Lehrplanbezug (NRW, Klasse 2)
 
-180 Aufgaben, je Fach 45 – aufgeteilt in 15 leichte, 15 mittlere, 15 knifflige.
+**300 Aufgaben, je Fach 75** – aufgeteilt in je 25 leichte, 25 mittlere, 25 knifflige.
 
-**Deutsch** (45) – Lesen: Anlaute, Silben, Reime, Sinnentnahme (13) · Rechtschreibung: Groß-/Kleinschreibung, ie, Doppelkonsonanten, ä/äu, st/sp (12) · Sprache untersuchen: Wortarten, Einzahl/Mehrzahl, Satzzeichen, Satzbau (20)
+**Deutsch** (75) – Lesen: Anlaute, Silben, Reime, Sinnentnahme (25) · Rechtschreibung: Groß-/Kleinschreibung, ie, ß, ä/äu, st/sp, Trennung (18) · Sprache untersuchen: Wortarten, Einzahl/Mehrzahl, Satzzeichen, Satzbau (32)
 
-**Mathe** (45) – Zahlen & Operationen: Zahlenraum bis 100, Zehnerübergang, Einmaleins, Umkehraufgaben (30) · Größen & Messen: Geld, Längen, Uhrzeit (8) · Raum & Form: Flächen, Körper, Symmetrie (6) · Daten: Strichliste (1)
+**Mathe** (75) – Zahlen & Operationen: Zahlenraum bis 100, Zehnerübergang, Einmaleins, Umkehraufgaben (55) · Größen & Messen: Geld, Längen, Uhrzeit (12) · Raum & Form: Flächen, Körper, Symmetrie (7) · Daten: Strichliste (1)
 
-**Sachunterricht** (45) – Natur & Tiere: Lebensräume, Jahreszeiten, Wetter, Wasser (26) · Körper & Gesundheit: Sinne, Organe, Ernährung (7) · Verkehr: Ampel, Schulweg, Fahrrad (5) · Gesellschaft: Familie, Berufe, Mülltrennung (4) · Technik: Werkzeuge, Magnetismus (3)
+**Sachunterricht** (75) – Natur & Tiere: Lebensräume, Jahreszeiten, Wetter, Wasser (46) · Körper & Gesundheit: Sinne, Organe, Ernährung, Zähne (10) · Gesellschaft: Familie, Berufe, Mülltrennung (8) · Verkehr: Ampel, Schulweg, Fahrrad, Helm (6) · Technik: Werkzeuge, Magnetismus, Kompass (5)
 
-**Englisch** (45, freiwillig ab Klasse 2) – Colours (7), Numbers (4), Animals (5), Family (3), Food (3), School (5), Body (2), Days (2), Time (2), Grundwortschatz (11)
+**Englisch** (75, freiwillig ab Klasse 2) – Colours (9), School (9), Animals (7), Family (7), Food (7), Numbers (6), Weather (5), Time (4), Days (2), Body (2), Grundwortschatz (17)
+
+### Wiederholungen
+
+- Innerhalb einer Einheit (3 Aufgaben) kommt keine Aufgabe doppelt.
+- Die letzten 10 Aufgaben eines Fachs werden übersprungen.
+- Falsch beantwortete Aufgaben wandern in eine Merkliste und kommen in der **nächsten** Einheit zuerst wieder – so lange, bis sie richtig gelöst sind.
+- Auf höheren Stufen werden Aufgaben der niedrigeren Stufen beigemischt (Stufe 3: 60/25/15), damit der Vorrat nicht zu schnell leer ist.
 
 ## Aufgaben erweitern
 

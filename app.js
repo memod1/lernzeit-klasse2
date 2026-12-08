@@ -21,6 +21,7 @@
     sessions: 0,
     stats: {deutsch:blankStats(), mathe:blankStats(), sachunterricht:blankStats(), englisch:blankStats()},
     level: {deutsch:1, mathe:1, sachunterricht:1, englisch:1},
+    wrong: {deutsch:[], mathe:[], sachunterricht:[], englisch:[]},
     recent: []
   });
 
@@ -33,7 +34,8 @@
       return {
         ...base, ...d,
         stats: {...base.stats, ...(d.stats || {})},
-        level: {...base.level, ...(d.level || {})}
+        level: {...base.level, ...(d.level || {})},
+        wrong: {...base.wrong, ...(d.wrong || {})}
       };
     } catch (e) { return defaultStore(); }
   }
@@ -69,6 +71,17 @@
 
     /* Gewichtung: aktuelle Stufe dominiert, darunter wird gefestigt.
        So wiederholen sich Aufgaben nicht ständig, ohne dass es zu schwer wird. */
+    /* Zuerst: falsch beantwortete Aufgaben – die kommen wieder, bis sie sitzen. */
+    const wrongList = (store.wrong && store.wrong[subject]) || [];
+    const retry = wrongList.map(q => bank.find(t => t.q === q))
+      .find(t => t && !(used && used.has(key(t))));
+    if (retry) {
+      store.recent.push(key(retry));
+      if (used) used.add(key(retry));
+      save();
+      return retry;
+    }
+
     const weights = lvl === 1 ? {1: 1} : lvl === 2 ? {2: 0.75, 1: 0.25} : {3: 0.6, 2: 0.25, 1: 0.15};
     let pool = [];
     Object.entries(weights).forEach(([level, w]) => {
@@ -163,6 +176,9 @@
       st.att++;
       st._wstreak = (st._wstreak || 0) + 1;
       st._streak = 0;
+      const wl = store.wrong[session.subj] || (store.wrong[session.subj] = []);
+      if (!wl.includes(task.q)) wl.push(task.q);
+      if (wl.length > 20) wl.shift();
       if (st._wstreak >= 2 && (store.level[session.subj] || 1) > 1) {
         store.level[session.subj] = (store.level[session.subj] || 1) - 1;
         st._wstreak = 0;
@@ -185,6 +201,9 @@
 
     st.att++;
     st.cor++;
+    if (store.wrong[session.subj]) {
+      store.wrong[session.subj] = store.wrong[session.subj].filter(q => q !== task.q);
+    }
     st._streak = (st._streak || 0) + 1;
     st._wstreak = 0;
     if (st._streak >= 3 && (store.level[session.subj] || 1) < 3) {
