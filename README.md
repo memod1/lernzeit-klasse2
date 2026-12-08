@@ -37,6 +37,18 @@ Dann im Browser öffnen: `http://<IP-des-Rechners>:8899`
 - Dort auch der **Name des Kindes** einstellbar (Begrüßung auf der Startseite).
 - PIN ändern: in `app.js` die Zeile `const PIN = "1234";`
 
+## Lehrplanbezug (NRW, Klasse 2)
+
+180 Aufgaben, je Fach 45 – aufgeteilt in 15 leichte, 15 mittlere, 15 knifflige.
+
+**Deutsch** (45) – Lesen: Anlaute, Silben, Reime, Sinnentnahme (13) · Rechtschreibung: Groß-/Kleinschreibung, ie, Doppelkonsonanten, ä/äu, st/sp (12) · Sprache untersuchen: Wortarten, Einzahl/Mehrzahl, Satzzeichen, Satzbau (20)
+
+**Mathe** (45) – Zahlen & Operationen: Zahlenraum bis 100, Zehnerübergang, Einmaleins, Umkehraufgaben (30) · Größen & Messen: Geld, Längen, Uhrzeit (8) · Raum & Form: Flächen, Körper, Symmetrie (6) · Daten: Strichliste (1)
+
+**Sachunterricht** (45) – Natur & Tiere: Lebensräume, Jahreszeiten, Wetter, Wasser (26) · Körper & Gesundheit: Sinne, Organe, Ernährung (7) · Verkehr: Ampel, Schulweg, Fahrrad (5) · Gesellschaft: Familie, Berufe, Mülltrennung (4) · Technik: Werkzeuge, Magnetismus (3)
+
+**Englisch** (45, freiwillig ab Klasse 2) – Colours (7), Numbers (4), Animals (5), Family (3), Food (3), School (5), Body (2), Days (2), Time (2), Grundwortschatz (11)
+
 ## Aufgaben erweitern
 
 Alle Aufgaben stehen in `data.js`. Aufbau:

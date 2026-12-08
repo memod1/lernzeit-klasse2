@@ -167,7 +167,7 @@
     st.cor++;
     st._streak = (st._streak || 0) + 1;
     st._wstreak = 0;
-    if (st._streak >= 2 && (store.level[session.subj] || 1) < 3) {
+    if (st._streak >= 3 && (store.level[session.subj] || 1) < 3) {
       store.level[session.subj] = (store.level[session.subj] || 1) + 1;
       st._streak = 0;
     }
