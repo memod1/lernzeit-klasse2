@@ -101,6 +101,7 @@ h1{font-size:2.6rem;margin:0;letter-spacing:-.02em}
 .help-btn{margin-top:auto;margin-top:18px;background:none;border:0;color:var(--muted);
   font-size:.95rem;text-decoration:underline;padding:14px;cursor:pointer}
 .hidden{display:none !important}
+.ghost-btn.danger{color:#A63B2A;border-color:#E3A79B;background:#FFF2EF}
 .boot-warning{position:fixed;left:12px;right:12px;top:12px;z-index:50;background:#FFF3D6;color:#7A4B12;
   border:1px solid #E9C98A;border-radius:14px;padding:12px 14px;font-size:.9rem;line-height:1.4;
   box-shadow:0 6px 18px rgba(0,0,0,.12)}

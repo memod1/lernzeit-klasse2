@@ -381,10 +381,16 @@
         </div>
         <button class="ghost-btn" id="save-name" style="margin-top:10px">Namen speichern</button>
       </div>
+      <div class="stat-card">
+        <strong>Fortschritt</strong>
+        <div class="stat-row"><span class="stat-label">Alles auf Anfang</span></div>
+        <button class="ghost-btn" id="btn-reset" style="margin-top:10px">Fortschritt zurücksetzen</button>
+        <div class="hint-box" style="margin-top:10px">Löscht Sticker, Zahlen, Stufen und Verlauf. Der Name bleibt erhalten. Zum Schutz musst du zweimal tippen.</div>
+      </div>
       <div class="hint-box">
         <strong>So liest du die Zahlen:</strong><br>
         „Richtige von Versuchen“ zählt jeden Tipp – auch einen zweiten nach einem Fehler. So siehst du, ob sie nachdenkt oder rät.<br><br>
-        Die Stufe pro Fach steigt nach zwei richtigen Antworten in Folge und sinkt nach zwei Fehlern. Sie hängt also nie an einer zu schweren Aufgabe fest.
+        Die Stufe pro Fach steigt nach drei richtigen Antworten in Folge und sinkt nach zwei Fehlern. Sie hängt also nie an einer zu schweren Aufgabe fest.
       </div>`;
   }
 
@@ -433,7 +439,43 @@
   });
   $("#btn-parent-back").addEventListener("click", () => show("screen-home"));
 
+  let resetArmed = false, resetTimer = null;
+
+  function doReset() {
+    const keepName = store.child;
+    store = defaultStore();
+    store.child = keepName;
+    save();
+    refreshHome();
+    renderParentStats();
+    const note = document.createElement("div");
+    note.className = "hint-box";
+    note.style.marginTop = "10px";
+    note.textContent = "Zurückgesetzt ✓ – Sticker, Zahlen und Stufen sind gelöscht.";
+    const box = document.getElementById("parent-stats");
+    if (box) box.prepend(note);
+    setTimeout(() => note.remove(), 4000);
+  }
+
   document.addEventListener("click", (e) => {
+    if (e.target && e.target.id === "btn-reset") {
+      const btn = e.target;
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = "Wirklich löschen? Nochmal tippen";
+        btn.classList.add("danger");
+        resetTimer = setTimeout(() => {
+          resetArmed = false;
+          btn.textContent = "Fortschritt zurücksetzen";
+          btn.classList.remove("danger");
+        }, 5000);
+      } else {
+        clearTimeout(resetTimer);
+        resetArmed = false;
+        doReset();
+      }
+      return;
+    }
     if (e.target && e.target.id === "save-name") {
       const input = document.getElementById("child-name");
       store.child = (input.value || "").trim().slice(0, 20);
