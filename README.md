@@ -1,5 +1,7 @@
 # Lernzeit – Klasse 2
 
+**Live:** https://memod1.github.io/lernzeit-klasse2/
+
 Lern-App für die 2. Klasse: **Deutsch, Mathe, Sachunterricht, Englisch**.
 Läuft im Browser auf Tablet, Laptop und Handy, offline, ohne Konto. Alle Daten bleiben auf dem Gerät.
 
