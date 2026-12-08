@@ -173,3 +173,9 @@ button,.answer,.subject-card,.pin-key{touch-action:manipulation}
 .bank-opts li.correct{color:#237A6E;font-weight:700}
 .bank-opts li.correct::before{content:"●";color:var(--ok)}
 .bank-hint{margin-top:8px;font-size:.85rem;color:#7A6A55;background:#FBF6EC;border-radius:12px;padding:8px 10px}
+
+/* Stufen-Hinweis: kurz, ruhig, verschwindet von selbst */
+.level-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--teal);color:#fff;
+  padding:10px 18px;border-radius:999px;font-weight:700;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.18);
+  z-index:60;animation:toastIn .25s ease-out;pointer-events:none}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}

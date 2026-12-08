@@ -61,24 +61,44 @@
     return a;
   }
 
-  function pickTask(subject) {
+  function pickTask(subject, used) {
     const bank = BANK[subject].items;
     const lvl = store.level[subject] || 1;
-    const atLevel = bank.filter(t => t.l === lvl);
-    const base = atLevel.length ? atLevel : bank;
-    const fresh = base.filter(t => !store.recent.includes(subject + "|" + t.q));
-    const pool = fresh.length ? fresh : base;
-    const t = pool[Math.floor(Math.random() * pool.length)];
-    store.recent.push(subject + "|" + t.q);
-    if (store.recent.length > 24) store.recent = store.recent.slice(-24);
+    const key = (t) => subject + "|" + t.q;
+    const taken = (t) => (used && used.has(key(t))) || store.recent.includes(key(t));
+
+    /* Gewichtung: aktuelle Stufe dominiert, darunter wird gefestigt.
+       So wiederholen sich Aufgaben nicht ständig, ohne dass es zu schwer wird. */
+    const weights = lvl === 1 ? {1: 1} : lvl === 2 ? {2: 0.75, 1: 0.25} : {3: 0.6, 2: 0.25, 1: 0.15};
+    let pool = [];
+    Object.entries(weights).forEach(([level, w]) => {
+      const items = bank.filter(t => t.l === Number(level) && !taken(t));
+      if (items.length) pool = pool.concat(items.map(t => ({t, w})));
+    });
+    if (!pool.length) {
+      pool = bank.filter(t => t.l === lvl && !(used && used.has(key(t)))).map(t => ({t, w: 1}));
+    }
+    if (!pool.length) pool = bank.map(t => ({t, w: 1}));
+
+    const total = pool.reduce((a, x) => a + x.w, 0);
+    let r = Math.random() * total, chosen = pool[pool.length - 1].t;
+    for (const x of pool) { r -= x.w; if (r <= 0) { chosen = x.t; break; } }
+
+    store.recent.push(key(chosen));
+    /* Nur die letzten 10 pro Fach merken – sonst ist der Vorrat zu schnell „verbraucht“. */
+    const mine = store.recent.filter(r => r.startsWith(subject + "|")).slice(-10);
+    store.recent = mine.concat(store.recent.filter(r => !r.startsWith(subject + "|")));
+    if (store.recent.length > 60) store.recent = store.recent.slice(-60);
+    if (used) used.add(key(chosen));
     save();
-    return t;
+    return chosen;
   }
 
   function startSession(subject, cycle) {
+    const used = new Set();
     session.queue = Array.from({length: TASKS_PER_SESSION}, (_, i) => {
       const s = cycle ? cycle[i] : subject;
-      return {subject: s, task: pickTask(s)};
+      return {subject: s, task: pickTask(s, used)};
     });
     session.idx = 0;
     session.correct = 0;
@@ -170,6 +190,7 @@
     if (st._streak >= 3 && (store.level[session.subj] || 1) < 3) {
       store.level[session.subj] = (store.level[session.subj] || 1) + 1;
       st._streak = 0;
+      showLevelToast(store.level[session.subj]);
     }
     save();
 
@@ -360,6 +381,7 @@
       const min = Math.round(s.ms / 60000);
       return `<div class="stat-card">
         <strong>${BANK[key].name}</strong>
+        <div class="stat-row"><span class="stat-label">Stufe</span><span class="stat-value">${store.level[key] || 1} von 3${(store.level[key] || 1) < 3 ? ` · noch ${Math.max(0, 3 - (s._streak || 0))} richtig in Folge` : ""}</span></div>
         <div class="stat-row"><span class="stat-label">Richtige Antworten</span><span class="stat-value">${s.cor} von ${s.att}</span></div>
         <div class="stat-bar"><i style="width:${pct}%"></i></div>
         <div class="stat-row"><span class="stat-label">Hinweise benutzt</span><span class="stat-value">${s.hints}</span></div>
@@ -397,6 +419,14 @@
         „Richtige von Versuchen“ zählt jeden Tipp – auch einen zweiten nach einem Fehler. So siehst du, ob sie nachdenkt oder rät.<br><br>
         Die Stufe pro Fach steigt nach drei richtigen Antworten in Folge und sinkt nach zwei Fehlern. Sie hängt also nie an einer zu schweren Aufgabe fest.
       </div>`;
+  }
+
+  function showLevelToast(level) {
+    const d = document.createElement("div");
+    d.className = "level-toast";
+    d.textContent = `Stufe ${level} geschafft!`;
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 2400);
   }
 
   /* ---------------- Übungen ansehen (Eltern) ---------------- */
