@@ -382,6 +382,11 @@
         <button class="ghost-btn" id="save-name" style="margin-top:10px">Namen speichern</button>
       </div>
       <div class="stat-card">
+        <strong>Übungen ansehen</strong>
+        <div class="stat-row"><span class="stat-label">Alle Aufgaben mit Lösung und Hinweis</span></div>
+        <button class="ghost-btn" id="btn-bank" style="margin-top:10px">Übungen ansehen</button>
+      </div>
+      <div class="stat-card">
         <strong>Fortschritt</strong>
         <div class="stat-row"><span class="stat-label">Alles auf Anfang</span></div>
         <button class="ghost-btn" id="btn-reset" style="margin-top:10px">Fortschritt zurücksetzen</button>
@@ -392,6 +397,29 @@
         „Richtige von Versuchen“ zählt jeden Tipp – auch einen zweiten nach einem Fehler. So siehst du, ob sie nachdenkt oder rät.<br><br>
         Die Stufe pro Fach steigt nach drei richtigen Antworten in Folge und sinkt nach zwei Fehlern. Sie hängt also nie an einer zu schweren Aufgabe fest.
       </div>`;
+  }
+
+  /* ---------------- Übungen ansehen (Eltern) ---------------- */
+  let bankSubj = "deutsch", bankLevel = 0;
+
+  function renderBank() {
+    const subj = BANK[bankSubj];
+    $("#bank-subjects").innerHTML = Object.keys(BANK).map(k =>
+      `<button class="chip ${k === bankSubj ? "active" : ""}" data-bank-subj="${k}">${BANK[k].name}</button>`
+    ).join("");
+    $("#bank-levels").innerHTML = [0,1,2,3].map(l =>
+      `<button class="chip ${l === bankLevel ? "active" : ""}" data-bank-lvl="${l}">${l ? "Stufe " + l : "Alle"}</button>`
+    ).join("");
+    const items = subj.items.filter(it => !bankLevel || it.l === bankLevel);
+    $("#bank-info").textContent = `${subj.name}: ${items.length} von ${subj.items.length} Aufgaben` +
+      (bankLevel ? ` · Stufe ${bankLevel}` : " · alle Stufen") +
+      ` · aktuell Stufe ${store.level[bankSubj] || 1} – nur für Eltern.`;
+    $("#bank-list").innerHTML = items.map(it => `
+      <div class="bank-item">
+        <div class="bank-q">${it.q}<span class="bank-tag">Stufe ${it.l} · ${it.t}</span></div>
+        <ul class="bank-opts">${it.opts.map((o, i) => `<li class="${i === it.a ? "correct" : ""}">${o}</li>`).join("")}</ul>
+        <div class="bank-hint">Hinweis: ${it.h}</div>
+      </div>`).join("");
   }
 
   /* ---------------- Navigation ---------------- */
@@ -458,6 +486,27 @@
   }
 
   document.addEventListener("click", (e) => {
+    if (e.target && e.target.id === "btn-bank") {
+      renderBank();
+      show("screen-bank");
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (e.target && e.target.id === "btn-bank-back") {
+      show("screen-parent");
+      return;
+    }
+    if (e.target && e.target.dataset && e.target.dataset.bankSubj) {
+      bankSubj = e.target.dataset.bankSubj;
+      renderBank();
+      return;
+    }
+    if (e.target && e.target.dataset && e.target.dataset.bankLvl !== undefined) {
+      bankLevel = Number(e.target.dataset.bankLvl);
+      renderBank();
+      window.scrollTo(0, 0);
+      return;
+    }
     if (e.target && e.target.id === "btn-reset") {
       const btn = e.target;
       if (!resetArmed) {

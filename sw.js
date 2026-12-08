@@ -1,4 +1,4 @@
-const CACHE = "lernzeit-v7";
+const CACHE = "lernzeit-v9";
 const FILES = [
   "./", "./index.html", "./styles.css", "./app.js", "./data.js",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"
