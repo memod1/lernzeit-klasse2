@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8EF">
+<title>Lernzeit – Klasse 2</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="boot-warning" class="boot-warning hidden"></div>
+<div id="app">
+
+  <!-- START -->
+  <section class="screen active" id="screen-home">
+    <header class="home-head">
+      <h1 id="hello">Hallo!</h1>
+      <p class="sub">Was möchtest du heute machen?</p>
+      <button class="icon-btn parent-btn" id="btn-parent" aria-label="Für Eltern">Eltern</button>
+    </header>
+
+    <button class="hero-btn" id="btn-heute">
+      <span class="hero-title">Heute-Paket</span>
+      <span class="hero-sub">3 kleine Aufgaben · ca. 5 Minuten</span>
+    </button>
+
+    <div class="subjects" id="subjects">
+      <button class="subject-card" data-subject="deutsch">
+        <span class="s-emoji">📖</span><span class="s-name">Deutsch</span><span class="s-sub">Lesen &amp; Schreiben</span>
+      </button>
+      <button class="subject-card" data-subject="mathe">
+        <span class="s-emoji">🔢</span><span class="s-name">Mathe</span><span class="s-sub">Rechnen bis 100</span>
+      </button>
+      <button class="subject-card" data-subject="sachunterricht">
+        <span class="s-emoji">🌳</span><span class="s-name">Sachunterricht</span><span class="s-sub">Tiere, Wetter, Körper</span>
+      </button>
+      <button class="subject-card" data-subject="englisch">
+        <span class="s-emoji">🇬🇧</span><span class="s-name">Englisch</span><span class="s-sub">Colours &amp; animals</span>
+      </button>
+    </div>
+
+    <div class="home-foot">
+      <button class="ghost-btn" id="btn-stickers">Meine Sticker <span id="sticker-count">0</span></button>
+    </div>
+  </section>
+
+  <!-- AUFGABE -->
+  <section class="screen" id="screen-task">
+    <header class="task-head">
+      <button class="icon-btn" id="btn-home" aria-label="Zurück">‹</button>
+      <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+      <button class="pause-btn" id="btn-pause">Pause</button>
+    </header>
+
+    <div class="task-meta">
+      <span class="pill" id="task-subject">Mathe</span>
+      <span class="pill pill-soft" id="task-count">Aufgabe 1 von 3</span>
+    </div>
+
+    <div class="task-instruction" id="task-instruction-wrap">
+      <div class="arrow" id="instruction-arrow" aria-hidden="true">➜</div>
+      <p class="instruction" id="task-instruction">Lies die Aufgabe.</p>
+    </div>
+
+    <button class="read-btn" id="btn-read">
+      <span class="read-icon">🔊</span><span id="read-label">Vorlesen</span>
+    </button>
+    <p class="read-hint hidden" id="read-hint">Lies sie zuerst selbst – dann lese ich sie dir vor.</p>
+
+    <h2 class="question" id="task-question">…</h2>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback hidden" id="feedback"></div>
+
+    <button class="help-btn" id="btn-help">Ich brauche einen Hinweis</button>
+  </section>
+
+  <!-- PAUSE / WUT -->
+  <section class="screen pause-screen" id="screen-pause">
+    <h2>Pause</h2>
+    <p class="sub">Atme mit dem Kreis. Nichts geht verloren.</p>
+    <div class="breath-wrap"><div class="breath" id="breath"></div><div class="breath-label" id="breath-label">Einatmen</div></div>
+    <p class="breath-count" id="breath-count">4</p>
+    <button class="hero-btn small" id="btn-resume">Weiter lernen</button>
+    <button class="ghost-btn" id="btn-pause-home">Für heute aufhören</button>
+  </section>
+
+  <!-- BELOHNUNG -->
+  <section class="screen reward-screen" id="screen-reward">
+    <h2 id="reward-title">Geschafft!</h2>
+    <div class="sticker-big" id="reward-sticker">⭐</div>
+    <p class="sub" id="reward-sub">Du hast 3 Aufgaben gemacht.</p>
+    <button class="hero-btn small" id="btn-reward-home">Weiter</button>
+  </section>
+
+  <!-- STICKER -->
+  <section class="screen" id="screen-stickers">
+    <header class="task-head">
+      <button class="icon-btn" id="btn-stickers-back" aria-label="Zurück">‹</button>
+      <h2 class="head-title">Meine Sticker</h2>
+      <span style="width:56px"></span>
+    </header>
+    <div class="sticker-grid" id="sticker-grid"></div>
+  </section>
+
+  <!-- ELTERN -->
+  <section class="screen" id="screen-parent">
+    <header class="task-head">
+      <button class="icon-btn" id="btn-parent-back" aria-label="Zurück">‹</button>
+      <h2 class="head-title">Für Eltern</h2>
+      <span style="width:56px"></span>
+    </header>
+    <div id="parent-gate">
+      <p class="sub">Bitte gib die PIN ein.</p>
+      <div class="pin-dots" id="pin-dots"></div>
+      <div class="pin-pad" id="pin-pad"></div>
+      <p class="pin-error hidden" id="pin-error">Falsche PIN. Nochmal.</p>
+    </div>
+    <div id="parent-stats" class="hidden"></div>
+  </section>
+
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  /* Sichtbare Meldung, falls das Skript nicht startet – statt stiller toter Buttons. */
+  setTimeout(function () {
+    if (!window.__appReady) {
+      var b = document.getElementById("boot-warning");
+      b.textContent = "Die App konnte nicht starten. Bitte die Seite neu laden (oder den Link im Browser öffnen).";
+      b.classList.remove("hidden");
+    }
+  }, 1500);
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Lernzeit – Klasse 2",
+  "short_name": "Lernzeit",
+  "description": "Lern-App für die 2. Klasse: Deutsch, Mathe, Sachunterricht, Englisch – ruhig, ohne Zeitdruck.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8EF",
+  "theme_color": "#2E9E8F",
+  "lang": "de",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
